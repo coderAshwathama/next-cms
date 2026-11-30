@@ -15,8 +15,13 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "./button";
-export default function Navbar() {
-  const auth = true;
+
+import { getAuthsession } from "@/lib/auth";
+import Image from "next/image";
+
+export default async function Navbar() {
+  const session = await getAuthsession();
+  console.log(session);
   const tempUser = {
     name: "Sam",
     username: "sam",
@@ -27,8 +32,8 @@ export default function Navbar() {
         <Crown />
         <span className="font-extrabold"> Next-CMS</span>
       </Link>
-      {auth ? (
-        <UserModalComponent user={tempUser} />
+      {session ? (
+        <UserModalComponent user={session?.user} />
       ) : (
         <Link href="/sign-in">Sign In </Link>
       )}
@@ -40,7 +45,9 @@ const UserModalComponent = ({ user }) => {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline">User</Button>
+        <Button variant="outline">
+          <Image src={user.image} width={40} height={40} />
+        </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuGroup>
