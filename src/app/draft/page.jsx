@@ -12,6 +12,7 @@ export default function Draft() {
     keywords,
     status,
     slug,
+    ogImage,
   }) => {
     console.log(title, "title");
     console.log(slug, "slug");

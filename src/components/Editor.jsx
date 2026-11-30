@@ -5,14 +5,16 @@ import { useForm } from "react-hook-form";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
 import { slugify } from "slugmaster";
+import ImageUpload from "./ImageUpload";
 
 export default function Editor({ onSave }) {
   const { register, handleSubmit } = useForm();
   const [content, setContent] = useState("");
+  const [ogImage, setOgImage] = useState("");
 
   const handleForm = (data) => {
     const generatedSlug = slugify(data.title);
-    onSave({ ...data, slug: generatedSlug });
+    onSave({ ...data, slug: generatedSlug, ogImage, content });
   };
   return (
     <section>
@@ -75,6 +77,7 @@ export default function Editor({ onSave }) {
           className="font-bold text-xl bg-zinc-600 px-3 py-2 rounded-sm outline-none w-full "
         />
         <h2 className="text-xl font-bold">SEO DATA</h2>
+        <ImageUpload returnImage={setOgImage} />
 
         <input
           {...register("keywords")}
