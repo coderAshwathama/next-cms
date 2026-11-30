@@ -18,6 +18,7 @@ import { Button } from "./button";
 
 import { getAuthsession } from "@/lib/auth";
 import Image from "next/image";
+import SignOut from "../signout";
 
 export default async function Navbar() {
   const session = await getAuthsession();
@@ -46,21 +47,25 @@ const UserModalComponent = ({ user }) => {
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="outline">
-          <Image src={user.image} width={40} height={40} />
+          <Image
+            className="rounded-full border-2 border-[greenyellow]"
+            src={user.image}
+            width={40}
+            height={40}
+          />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuGroup>
-          <DropdownMenuLabel>Hi, {user.name} </DropdownMenuLabel>
+          <DropdownMenuLabel className="text-gray-100">
+            Hi, {user.name}{" "}
+          </DropdownMenuLabel>
           <DropdownMenuItem>
             <Link href={`/profile/${user.username}`}>Go to profile</Link>
           </DropdownMenuItem>
-          <DropdownMenuItem>Billing</DropdownMenuItem>
-        </DropdownMenuGroup>
-        <DropdownMenuSeparator />
-        <DropdownMenuGroup>
-          <DropdownMenuItem>Team</DropdownMenuItem>
-          <DropdownMenuItem>Subscription</DropdownMenuItem>
+          <DropdownMenuItem>
+            <SignOut />
+          </DropdownMenuItem>
         </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>
