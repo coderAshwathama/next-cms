@@ -15,8 +15,14 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "./button";
-export default function Navbar() {
-  const auth = true;
+
+import { getAuthsession } from "@/lib/auth";
+import Image from "next/image";
+import SignOut from "../signout";
+
+export default async function Navbar() {
+  const session = await getAuthsession();
+  console.log(session);
   const tempUser = {
     name: "Sam",
     username: "sam",
@@ -27,8 +33,8 @@ export default function Navbar() {
         <Crown />
         <span className="font-extrabold"> Next-CMS</span>
       </Link>
-      {auth ? (
-        <UserModalComponent user={tempUser} />
+      {session ? (
+        <UserModalComponent user={session?.user} />
       ) : (
         <Link href="/sign-in">Sign In </Link>
       )}
@@ -40,20 +46,26 @@ const UserModalComponent = ({ user }) => {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline">User</Button>
+        <Button variant="outline">
+          <Image
+            className="rounded-full border-2 border-[greenyellow]"
+            src={user.image}
+            width={40}
+            height={40}
+          />
+        </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuGroup>
-          <DropdownMenuLabel>Hi, {user.name} </DropdownMenuLabel>
+          <DropdownMenuLabel className="text-gray-100">
+            Hi, {user.name}{" "}
+          </DropdownMenuLabel>
           <DropdownMenuItem>
             <Link href={`/profile/${user.username}`}>Go to profile</Link>
           </DropdownMenuItem>
-          <DropdownMenuItem>Billing</DropdownMenuItem>
-        </DropdownMenuGroup>
-        <DropdownMenuSeparator />
-        <DropdownMenuGroup>
-          <DropdownMenuItem>Team</DropdownMenuItem>
-          <DropdownMenuItem>Subscription</DropdownMenuItem>
+          <DropdownMenuItem>
+            <SignOut />
+          </DropdownMenuItem>
         </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>
