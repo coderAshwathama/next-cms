@@ -1,10 +1,24 @@
+"use client";
+
 import Editor from "@/components/Editor";
-import React from "react";
 
 export default function Draft() {
+  const savePost = ({
+    title,
+    content,
+    excerpt,
+    metaDescription,
+    category,
+    keywords,
+    status,
+    slug,
+  }) => {
+    console.log(title, "title");
+    console.log(slug, "slug");
+  };
   return (
     <div className="p-8">
-      <Editor />
+      <Editor onSave={savePost} />
     </div>
   );
 }
