@@ -16,6 +16,7 @@ export default function Draft() {
   }) => {
     console.log(title, "title");
     console.log(slug, "slug");
+    console.log(ogImage, "ogImage");
   };
   return (
     <div className="p-8">
