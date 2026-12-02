@@ -95,8 +95,8 @@ export default function ImageUpload({ returnImage }) {
   };
 
   return (
-    <div>
-      <label>
+    <div className="flex  flex-col py-2 gap-2 w-full">
+      <label className="w-fit">
         <span className="bg-gray-500/10 border border-gray-500 border-dashed p-3 rounded cursor-pointer">
           {loading ? "Uploading..." : "Upload Cover Image"}
         </span>
@@ -112,6 +112,7 @@ export default function ImageUpload({ returnImage }) {
 
       {imageUrl && (
         <div className="mt-3">
+          <h3>Uploaded Successfully</h3>
           <img
             src={imageUrl}
             alt="Uploaded Image"
