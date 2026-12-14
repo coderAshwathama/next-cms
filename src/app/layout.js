@@ -9,8 +9,8 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
-import { AppSidebar } from "@/components/ui/app-sidebar";
-import Navbar from "@/components/ui/navbar";
+import { AppSidebar } from "@/components/app-sidebar";
+import Navbar from "@/components/navbar";
 import AuthProvider from "@/components/providers/AuthProvider";
 import { Toaster } from "@/components/ui/toaster";
 

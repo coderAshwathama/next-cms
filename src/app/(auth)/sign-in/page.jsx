@@ -1,5 +1,5 @@
 "use client";
-import { Icons } from "@/components/ui/icons";
+import { Icons } from "@/components/icons";
 import { useToast } from "@/hooks/use-toast";
 import { Crown } from "lucide-react";
 import { signIn } from "next-auth/react";

@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Icons } from "@/components/ui/icons";
+import { Icons } from "@/components/icons";
 import { Layers, Pencil, Zap } from "lucide-react";
 import Link from "next/link";
 

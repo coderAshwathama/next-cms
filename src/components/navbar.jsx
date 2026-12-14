@@ -14,19 +14,15 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Button } from "./button";
+import { Button } from "./ui/button";
 
 import { getAuthsession } from "@/lib/auth";
 import Image from "next/image";
-import SignOut from "../signout";
+import SignOut from "./signout";
 
 export default async function Navbar() {
   const session = await getAuthsession();
-  console.log(session);
-  const tempUser = {
-    name: "Sam",
-    username: "sam",
-  };
+
   return (
     <div className="w-full flex justify-between px-8 h-12">
       <Link href="/" className="flex gap-2">

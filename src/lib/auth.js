@@ -36,10 +36,10 @@ export const authOptions = {
         if (dbUser) {
           token.id = dbUser.id;
           token.name = dbUser.name;
-          ((token.email = dbUser.email),
-            (token.username = dbUser.username),
-            (token.image = dbUser.image),
-            (token.role = dbUser.role));
+          token.email = dbUser.email;
+          token.username = dbUser.username;
+          token.image = dbUser.image;
+          token.role = dbUser.role;
         } else {
           const newUser = await prisma.user.create({
             data: {
@@ -51,13 +51,13 @@ export const authOptions = {
           });
           token.id = newUser.id;
         }
-        return token;
       }
+      return token;
     },
     async session({ session, token }) {
-      if (token) {
+      if (session.user && token) {
         session.user.id = token.id;
-        session.user.nname = token.nname;
+        session.user.name = token.name;
         session.user.email = token.email;
         session.user.username = token.username;
         session.user.image = token.image;
