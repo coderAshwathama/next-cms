@@ -1,25 +1,29 @@
 import { getAuthsession } from "@/lib/auth";
 import { NextResponse } from "next/server";
 
-export async function GET(request) {
+export async function POST(request) {
   const session = await getAuthsession();
-  console.log(session, "session from the create");
-  // const body = await request.json();
-  // const {
-  //   title,
-  //   content,
-  //   excerpt,
-  //   metaDescription,
-  //   category,
-  //   keywords,
-  //   status,
-  //   slug,
-  //   ogImage,
-  // } = request.body();
+  if (!session || !session.user) {
+    return NextResponse.json({ message: "unauthorized" }, { status: 403 });
+  }
 
-  // if (!title || !content || !slug || !category) {
-  //   console.log("return");
-  // }
+  const body = await request.json();
+  const {
+    title,
+    content,
+    excerpt,
+    metaDescription,
+    category,
+    keywords,
+    status,
+    slug,
+    ogImage,
+  } = body;
+  console.log(title, slug, ogImage, excerpt, content, "content from the body");
+
+  if (!title || !content || !slug || !category) {
+    console.log("return");
+  }
 
   return NextResponse.json({ message: "okay" });
 }

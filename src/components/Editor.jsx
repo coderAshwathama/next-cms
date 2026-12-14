@@ -68,7 +68,8 @@ export default function Editor({ onSave }) {
           {...register("excerpt")}
           placeholder="Enter an  excerpt "
           type="text"
-          className="font-bold text-xl bg-zinc-600 px-3 py-2 rounded-sm outline-none w-full rows={3}"
+          className="font-bold text-xl bg-zinc-600 px-3 py-2 rounded-sm outline-none w-full "
+          rows={3}
         />
         <input
           {...register("category")}
@@ -86,7 +87,7 @@ export default function Editor({ onSave }) {
           className="font-bold text-xl bg-zinc-600 px-3 py-2 rounded-sm outline-none w-full "
         />
         <input
-          {...register("meta-description")}
+          {...register("metaDescription")}
           placeholder="Enter a Meta  Description "
           type="text"
           className="font-bold text-xl bg-zinc-600 px-3 py-2 rounded-sm outline-none w-full "
