@@ -2,7 +2,19 @@ import dateFormat from "@/utils/dateFormat";
 import { Calendar } from "lucide-react";
 import Image from "next/image";
 
-export default function SingleBlog() {
+const fetchSingleBlog = async (slug) => {
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_BASE_URL}/api/get/${slug}`,
+  );
+  const data = await res.json();
+  console.log(data, "sinngle blog");
+  return data;
+};
+
+export default async function SingleBlog({ params }) {
+  const { slug } = params;
+
+  const post = await fetchSingleBlog(slug);
   const tempTags = "SpaceX, Nasa, Exploration ";
   const tempHtml = `<p> Demo Content</p>`;
   return (
