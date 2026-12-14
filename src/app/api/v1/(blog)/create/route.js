@@ -21,8 +21,8 @@ export async function POST(request) {
   } = body;
   console.log(title, slug, ogImage, excerpt, content, "content from the body");
 
-  if (!title || !content || !slug || !category) {
-    console.log("return");
+  if (!title || !content || !slug || !category || !session.user.id) {
+    return NextResponse.json({ message: "missing fields" }, { status: 400 });
   }
 
   return NextResponse.json({ message: "okay" });
