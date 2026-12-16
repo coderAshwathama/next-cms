@@ -24,7 +24,7 @@ export default async function Navbar() {
   const session = await getAuthsession();
 
   return (
-    <div className="w-full flex justify-between px-8 h-12">
+    <div className="w-full flex justify-between  items-center px-8 h-12">
       <Link href="/" className="flex gap-2">
         <Crown />
         <span className="font-extrabold"> Next-CMS</span>
@@ -41,13 +41,13 @@ export default async function Navbar() {
 const UserModalComponent = ({ user }) => {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
+      <DropdownMenuTrigger className="outline-none" asChild>
         <Button variant="outline">
           <Image
             className="rounded-full border-2 border-[greenyellow]"
             src={user.image}
-            width={40}
-            height={40}
+            width={30}
+            height={30}
           />
         </Button>
       </DropdownMenuTrigger>
