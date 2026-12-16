@@ -101,7 +101,10 @@ export default function Editor({ onSave }) {
             <option value="DRAFT">Draft</option>
             <option value="PUBLISHED">Publish</option>
           </select>
-          <button className="bg-zinc-800 px-3 py-2 rounded cursor-pointer  ">
+          <button
+            type="submit"
+            className="bg-zinc-800 px-3 py-2 rounded cursor-pointer  "
+          >
             {" "}
             save
           </button>

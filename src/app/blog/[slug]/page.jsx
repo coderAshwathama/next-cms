@@ -1,13 +1,14 @@
 import dateFormat from "@/utils/dateFormat";
 import { Calendar } from "lucide-react";
 import Image from "next/image";
+import "@/styles/blog.css";
 
 const fetchSingleBlog = async (slug) => {
   const res = await fetch(
     `${process.env.NEXT_PUBLIC_BASE_URL}/api/v1/get/${slug}`,
   );
   const data = await res.json();
-  console.log(data, "single blog");
+
   return data;
 };
 
@@ -42,23 +43,24 @@ export default async function SingleBlog({ params }) {
             <p> Category:</p>
             <p className="badge border bg-gray-600/50 border-gray-700 w-fit px-2 py-1 rounded">
               {" "}
-              Space Exploration
+              {post.catSlug}
             </p>
           </div>
-          <div className="text-xs flex items-center gap-2">
-            <p> Tags:</p>
-            {tempTags.split(",").map((tag) => (
-              <p className="badge  border bg-gray-600/50 border-gray-700 w-fit px-[4px] py-[2px] rounded">
-                {tag}
-              </p>
-            ))}
-          </div>
-          {/* <div
-            className="content"
-            dangerouslySetInnerHTML={{ __html: tempHtml }}
-          ></div> */}
+          {post?.keywords && (
+            <div className="text-xs flex items-center gap-2">
+              <p> Tags:</p>
+              {post.keywords.split(",").map((tag) => (
+                <p className="badge  border bg-gray-600/50 border-gray-700 w-fit px-[4px] py-[2px] rounded">
+                  {tag}
+                </p>
+              ))}
+            </div>
+          )}
+          <div
+            className="blogContent text-sm  w-[90%] md:w-2/3 text-gray-300 "
+            dangerouslySetInnerHTML={{ __html: post.content }}
+          ></div>
         </div>
-        <p className="text-sm  w-[90%] md:w-2/3 text-gray-300"></p>
       </div>
     </section>
   );
