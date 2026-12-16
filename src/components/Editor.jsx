@@ -8,13 +8,32 @@ import { slugify } from "slugmaster";
 import ImageUpload from "./ImageUpload";
 
 export default function Editor({ onSave }) {
-  const { register, handleSubmit } = useForm();
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { isSubmitting },
+  } = useForm();
   const [content, setContent] = useState("");
   const [ogImage, setOgImage] = useState("");
+  const [imageUploadKey, setImageUploadKey] = useState(0);
+  const [saveError, setSaveError] = useState("");
 
-  const handleForm = (data) => {
-    const generatedSlug = slugify(data.title);
-    onSave({ ...data, slug: generatedSlug, ogImage, content });
+  const handleForm = async (data) => {
+    setSaveError("");
+
+    try {
+      const generatedSlug = slugify(data.title);
+      await onSave({ ...data, slug: generatedSlug, ogImage, content });
+      reset();
+      setContent("");
+      setOgImage("");
+      setImageUploadKey((key) => key + 1);
+    } catch (error) {
+      setSaveError(
+        error instanceof Error ? error.message : "Unable to save post.",
+      );
+    }
   };
   return (
     <section>
@@ -78,7 +97,7 @@ export default function Editor({ onSave }) {
           className="font-bold text-xl bg-zinc-600 px-3 py-2 rounded-sm outline-none w-full "
         />
         <h2 className="text-xl font-bold">SEO DATA</h2>
-        <ImageUpload returnImage={setOgImage} />
+        <ImageUpload key={imageUploadKey} returnImage={setOgImage} />
 
         <input
           {...register("keywords")}
@@ -103,12 +122,17 @@ export default function Editor({ onSave }) {
           </select>
           <button
             type="submit"
-            className="bg-zinc-800 px-3 py-2 rounded cursor-pointer  "
+            disabled={isSubmitting}
+            className="bg-zinc-800 px-3 py-2 rounded cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {" "}
-            save
+            {isSubmitting ? "Saving..." : "Save"}
           </button>
         </div>
+        {saveError && (
+          <p role="alert" className="text-sm text-red-400">
+            {saveError}
+          </p>
+        )}
       </form>
     </section>
   );
