@@ -12,22 +12,34 @@ const fetchSingleBlog = async (slug) => {
   return data;
 };
 
+export async function generateMetadata({ params }) {
+  const res = await fetchSingleBlog(params.slug);
+  return {
+    title: res.title,
+    description: res.excerpt,
+    openGraph: {
+      images: [res.thumbnail],
+    },
+  };
+}
+
 export default async function SingleBlog({ params }) {
   const { slug } = params;
 
   const post = await fetchSingleBlog(slug);
-  const tempTags = "SpaceX, Nasa, Exploration ";
 
   return (
     <section>
       <div className="flex items-center flex-col gap-4">
-        <Image
-          className="rounded border w-[90%] md:w-[700px]"
-          src="/thumbnails/dreams.png"
-          width={500}
-          height={250}
-          alt="page title"
-        />
+        {post.thumbnail && (
+          <Image
+            className="rounded border w-[90%] md:w-[700px]"
+            src={post.thumbnail}
+            width={500}
+            height={250}
+            alt={post.title}
+          />
+        )}
         <h1 className="text-2xl md:text-4xl font-bold">{post.title}</h1>
 
         <div className="meta-of-a-blog space-y-2">
