@@ -20,7 +20,6 @@ export async function POST(request) {
     slug,
     ogImage,
   } = body;
-  console.log(title, slug, ogImage, excerpt, content, "content from the body");
 
   if (!title || !content || !slug || !category || !session.user.id) {
     return NextResponse.json({ message: "missing fields" }, { status: 400 });
