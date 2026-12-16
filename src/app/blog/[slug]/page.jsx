@@ -4,10 +4,10 @@ import Image from "next/image";
 
 const fetchSingleBlog = async (slug) => {
   const res = await fetch(
-    `${process.env.NEXT_PUBLIC_BASE_URL}/api/get/${slug}`,
+    `${process.env.NEXT_PUBLIC_BASE_URL}/api/v1/get/${slug}`,
   );
   const data = await res.json();
-  console.log(data, "sinngle blog");
+  console.log(data, "single blog");
   return data;
 };
 
@@ -16,7 +16,7 @@ export default async function SingleBlog({ params }) {
 
   const post = await fetchSingleBlog(slug);
   const tempTags = "SpaceX, Nasa, Exploration ";
-  const tempHtml = `<p> Demo Content</p>`;
+
   return (
     <section>
       <div className="flex items-center flex-col gap-4">
@@ -27,6 +27,7 @@ export default async function SingleBlog({ params }) {
           height={250}
           alt="page title"
         />
+        <h1 className="text-2xl md:text-4xl font-bold">{post.title}</h1>
 
         <div className="meta-of-a-blog space-y-2">
           <div className="flex gap-2 items-center">
@@ -34,7 +35,7 @@ export default async function SingleBlog({ params }) {
             <p className="text-gray-400 text-xs">
               {" "}
               Created on:
-              {dateFormat(new Date())}
+              {dateFormat(new Date(post.createdAt))}
             </p>
           </div>
           <div className="text-xs flex items-center gap-2">
@@ -57,32 +58,7 @@ export default async function SingleBlog({ params }) {
             dangerouslySetInnerHTML={{ __html: tempHtml }}
           ></div> */}
         </div>
-        <p className="text-sm  w-[90%] md:w-2/3 text-gray-300">
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam
-          exercitationem architecto eveniet. Voluptatum reprehenderit rem cumque
-          doloremque, molestias voluptas molestiae asperiores? Tempore eius est
-          sunt iure quam, modi, repellat quod veniam voluptatem sint blanditiis
-          exercitationem eos incidunt maiores. <br /> Repudiandae, accusamus
-          debitis voluptatum ea iure, voluptatibus iste commodi porro iusto
-          suscipit impedit quaerat repellat aspernatur, <br />
-          perferendis maiores asperiores dignissimos? Voluptatibus amet nihil
-          aliquid. Officia, consequuntur. Animi nisi aut neque aliquam, delectus
-          officia ipsa aspernatur, illum magni laudantium provident, dolorem ad
-          nam voluptate! Sint maiores aliquam facere illo rerum dicta magni! Est
-          aperiam dolor aliquam quo enim temporibus laborum suscipit, tempora
-          dolorem, eveniet nihil possimus aliquid reiciendis eligendi maxime
-          obcaecati, veritatis voluptatibus sunt quasi repudiandae molestias
-          odit iusto modi. Alias, facilis repellat. Ab, inventore! Doloremque
-          officiis maiores, eos voluptatem modi quos numquam sint quae vitae
-          impedit recusandae cupiditate ab eius deserunt quaerat natus at rem,
-          laborum pariatur sed quasi illum nulla corrupti laboriosam.
-          Consequuntur ratione nemo fugiat aut vel delectus, exercitationem eum
-          at deleniti odio quia, facilis sequi sint dolorem distinctio
-          architecto autem maiores sit magni minima placeat! Omnis sed
-          consequatur reprehenderit id. Eos praesentium ratione asperiores sunt
-          rerum incidunt sed consequatur laborum qui, amet porro accusamus harum
-          iusto numquam nulla ea.
-        </p>
+        <p className="text-sm  w-[90%] md:w-2/3 text-gray-300"></p>
       </div>
     </section>
   );
