@@ -47,7 +47,7 @@
 import { useState } from "react";
 import { CLOUD_NAME, UPLOAD_PRESET } from "@/static/cloudinary";
 
-export default function ImageUpload({ returnImage }) {
+export default function ImageUpload({ returnImage, preloadedImage }) {
   const [imageasFile, setImageasFile] = useState(null);
   const [loading, setLoading] = useState(false);
   const [imageUrl, setImageUrl] = useState(null);
@@ -93,6 +93,33 @@ export default function ImageUpload({ returnImage }) {
       setLoading(false);
     }
   };
+
+  if (preloadedImage) {
+    return (
+      <div>
+        <label className="w-fit">
+          <span className="bg-gray-500/10 border border-gray-500 border-dashed p-3 rounded cursor-pointer">
+            {loading ? "Uploading..." : "Upload Cover Image"}
+          </span>
+
+          <input
+            type="file"
+            accept="image/*"
+            onChange={handleImageAsFile}
+            hidden
+            disabled={loading}
+          />
+        </label>
+        ;
+        <img
+          src={preloadedImage}
+          alt="Uploaded Image"
+          className=" border border-gray-400 w-64 rounded-md"
+        />
+        ;
+      </div>
+    );
+  }
 
   return (
     <div className="flex  flex-col py-2 gap-2 w-full">

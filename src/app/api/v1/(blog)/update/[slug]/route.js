@@ -22,7 +22,7 @@ export async function PUT(request, { params }) {
   } = body;
 
   const session = getServerSession(authOptions);
-  const isAdmin = await isAdmin(session);
+  const admin = await isAdmin(session);
 
   console.log(session, "inside put verb the session is given");
 
@@ -40,7 +40,7 @@ export async function PUT(request, { params }) {
   }
 
   const isAuthor = post.authorId === session.user.id;
-  if (!isAuthor && !isAdmin) {
+  if (!isAuthor && !admin) {
     return NextResponse.json({ message: "Not authorized" }, { status: 403 });
   }
 
@@ -69,4 +69,31 @@ export async function PUT(request, { params }) {
       { status: 500 },
     );
   }
+}
+
+export async function GET(request, { params }) {
+  const { slug } = params;
+  const session = await getServerSession(authOptions);
+  const admin = await isAdmin(session);
+
+  const post = await prisma.post.findUnique({
+    where: {
+      slug,
+    },
+  });
+
+  if (!post) {
+    return NextResponse.json({ message: "Post Not Found" }, { status: 404 });
+  }
+
+  const isAuthor = session.user.id === post.authorId;
+
+  if (!isAuthor && !admin) {
+    return NextResponse.json(
+      { message: "Your are not allowed to edit the post" },
+      { status: 403 },
+    );
+  }
+
+  return NextResponse.json(post, { status: 200 });
 }

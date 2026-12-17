@@ -1,16 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
 import { slugify } from "slugmaster";
 import ImageUpload from "./ImageUpload";
 
-export default function Editor({ onSave }) {
+export default function Editor({ onSave, initialData }) {
   const {
     register,
     handleSubmit,
+    setValue,
     reset,
     formState: { isSubmitting },
   } = useForm();
@@ -18,6 +19,19 @@ export default function Editor({ onSave }) {
   const [ogImage, setOgImage] = useState("");
   const [imageUploadKey, setImageUploadKey] = useState(0);
   const [saveError, setSaveError] = useState("");
+
+  useEffect(() => {
+    if (initialData) {
+      setValue("title", initialData.title);
+      setContent(initialData.content);
+      setOgImage(initialData.thumbnail);
+      setValue("keywords", initialData.keywords || "");
+      setValue("category", initialData.catSlug || "");
+      setValue("excerpt", initialData.excerpt || "");
+      setValue("metaDescription", initialData.desc || "");
+      setValue("status", initialData.status);
+    }
+  }, [initialData]);
 
   const handleForm = async (data) => {
     setSaveError("");
@@ -97,7 +111,11 @@ export default function Editor({ onSave }) {
           className="font-bold text-xl bg-zinc-600 px-3 py-2 rounded-sm outline-none w-full "
         />
         <h2 className="text-xl font-bold">SEO DATA</h2>
-        <ImageUpload key={imageUploadKey} returnImage={setOgImage} />
+        <ImageUpload
+          key={imageUploadKey}
+          returnImage={setOgImage}
+          preloadedImage={ogImage}
+        />
 
         <input
           {...register("keywords")}
