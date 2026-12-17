@@ -110,13 +110,12 @@ export default function ImageUpload({ returnImage, preloadedImage }) {
             disabled={loading}
           />
         </label>
-        ;
+
         <img
           src={preloadedImage}
           alt="Uploaded Image"
           className=" border border-gray-400 w-64 rounded-md"
         />
-        ;
       </div>
     );
   }
