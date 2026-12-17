@@ -99,7 +99,7 @@ export default function ImageUpload({ returnImage, preloadedImage }) {
       <div>
         <label className="w-fit">
           <span className="bg-gray-500/10 border border-gray-500 border-dashed p-3 rounded cursor-pointer">
-            {loading ? "Uploading..." : "Upload Cover Image"}
+            {loading ? "Updating..." : "Update Cover Image"}
           </span>
 
           <input

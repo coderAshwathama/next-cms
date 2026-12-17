@@ -12,7 +12,7 @@ export default async function isAdmin(session) {
       .trim()
       .includes(session.user?.email.toLowerCase().trim()),
   );
-  if (session.user.role == "admin" || (session.user?.email && emailMatch)) {
+  if (session.user?.role === "admin" || (session.user?.email && emailMatch)) {
     return true;
   }
 }

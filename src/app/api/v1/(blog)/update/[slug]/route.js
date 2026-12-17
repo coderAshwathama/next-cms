@@ -21,12 +21,12 @@ export async function PUT(request, { params }) {
     ogImage,
   } = body;
 
-  const session = getServerSession(authOptions);
+  const session = await getServerSession(authOptions);
   const admin = await isAdmin(session);
 
   console.log(session, "inside put verb the session is given");
 
-  const post = await prisma.findUnique({
+  const post = await prisma.post.findUnique({
     where: {
       slug: slug,
     },
